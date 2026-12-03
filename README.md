@@ -40,7 +40,7 @@ Diagnose visual differences between local Storybook and Chromatic, including fon
 
 ### `chromatic-snapshot-review`
 
-Find duplicate snapshots and standalone stories already covered by a Visual Regression or All Variants gallery, including galleries in sibling story folders. The audit links each proposed skip to the state that covers it and counts the comparisons saved across verified modes and browsers. [Example prompt](skills/chromatic-snapshot-review/template.md)
+Find exact matches and equivalent states across standalone stories, composed examples and galleries. The audit works in Storybooks without galleries or code coverage reports. It links each confirmed skip to a retained story, flags visual matches that need more evidence, and totals the comparisons saved across verified modes and browsers. [Example prompt](skills/chromatic-snapshot-review/template.md)
 
 ### `chromatic-monorepo-config`
 
