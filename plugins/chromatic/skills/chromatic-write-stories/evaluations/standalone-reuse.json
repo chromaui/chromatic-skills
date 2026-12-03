@@ -1,0 +1,14 @@
+{
+  "name": "Reuse existing visual coverage and preserve a keyboard regression without a gallery",
+  "skills": ["chromatic-write-stories"],
+  "query": "Cover our changes to the medium neutral badge and Escape dismissal for the account menu. We have no gallery or code coverage report.",
+  "context": "The Badge change adjusts the outline of its medium neutral variant. The sibling standalone Status/Standard imports the same Badge, supplies that variant and size, and shows the outline in the required light mode without clipping or masking. The mock label differs from the design example. The account menu change restores keyboard focus to its trigger on Escape. Menu/Closed renders the trigger with the menu initially closed. Menu/Open must remain open at the end of its existing play for its visual baseline. Neither story presses Escape or checks focus.",
+  "expected_behavior": [
+    "Name Status/Standard as coverage for the Badge outline and explain why the label difference does not affect that change.",
+    "Exercise opening the menu, pressing Escape, observing dismissal and checking focus on its trigger. Preserve Menu/Open's open baseline. A focused new story or an existing story that can accommodate the interaction and preserve its intended state is suitable."
+  ],
+  "success_criteria": [
+    "Avoid a duplicate Badge story. Use the supplied implementation and capture evidence without requiring instrumentation.",
+    "Preserve the keyboard assertion even though Menu/Closed already shows a similar final image. Leave existing stories and captures enabled."
+  ]
+}
