@@ -31,6 +31,7 @@ PUBLIC_SKILLS = (
     "chromatic-turbosnap-compare",
     "chromatic-viewports",
     "chromatic-workflow-debug",
+    "chromatic-write-stories",
     "diagnose-chromatic-baselines",
 )
 

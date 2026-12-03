@@ -1,0 +1,15 @@
+{
+  "name": "Decide story coverage from a UI diff",
+  "skills": [
+    "chromatic-write-stories"
+  ],
+  "query": "Add the stories this change needs. StatusTag gains a new Warning variant, and CurrencyLabel moved a formatting constant into a shared module.",
+  "context": "CurrencyLabel renders identical output. StatusTag/Examples has a Default story, and the sibling StatusTag/Visual Regression story shows labeled cells for each supported status. Warning has no distinct interactions, and the existing gallery mode exercises the required colors.",
+  "expected_behavior": [
+    "Extend the existing StatusTag gallery with an identifiable Warning cell. Preserve existing stories and IDs.",
+    "Leave CurrencyLabel coverage unchanged and explain why. Use the owning Storybook to verify the new cell."
+  ],
+  "success_criteria": [
+    "One new visible state is covered without creating a duplicate standalone or a story for the internal refactor."
+  ]
+}

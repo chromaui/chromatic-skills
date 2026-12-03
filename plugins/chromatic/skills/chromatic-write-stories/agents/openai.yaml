@@ -1,0 +1,10 @@
+interface:
+  display_name: "Write Stories for Chromatic"
+  short_description: "Choose and write reliable Storybook coverage for UI changes"
+  icon_small: "./assets/icon-small.svg"
+  icon_large: "./assets/icon-large.png"
+  brand_color: "#FC521F"
+  default_prompt: "Use $chromatic-write-stories to review this UI change, add or update the stories it needs, and verify the intended states."
+
+policy:
+  allow_implicit_invocation: true
