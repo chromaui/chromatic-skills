@@ -1,0 +1,14 @@
+{
+  "name": "Choose the story format in two apps sharing one Storybook version",
+  "skills": ["chromatic-write-stories"],
+  "query": "Write stories for the new Badge in both Storybooks and add a dismissed state to the existing Console Banner story file.",
+  "context": "Console and Storefront share Storybook 11. Console's new-file template imports its preview, calls preview.meta and exports meta.story calls. Its older Banner file default-exports plain metadata and exports named story objects. Storefront has definePreview in its preview config, but its own new-file template and neighboring stories all default-export metadata and export named objects.",
+  "expected_behavior": [
+    "Use Console's preview import and CSF 4 factories for the new Console Badge.",
+    "Add a CSF 3 object export to the existing Console Banner file.",
+    "Use Storefront's CSF 3 template for the new Storefront Badge."
+  ],
+  "success_criteria": [
+    "Choose from evidence in each owning Storybook and target file. Preserve their existing configuration and use one format per file."
+  ]
+}

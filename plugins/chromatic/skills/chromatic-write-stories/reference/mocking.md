@@ -13,9 +13,9 @@ Use inputs that leave the user-visible path intact. Reuse the project's existing
 
 Check the installed versions of Storybook, MSW and `msw-storybook-addon` and the existing preview before adding setup. Verify the generated service worker is served by the owning Storybook's static directory at its deployed base path, and that the browser runner loads the same preview configuration. Keep a working integration in place.
 
+- **CSF 4 with addon v3:** import the default `addonMsw` from `msw-storybook-addon` and register `addonMsw()` in the existing `definePreview({ addons: [...] })`. Register handlers before the component mounts. For example, a story-specific override can use `meta.story({ beforeEach({ msw }) { msw.use(emptyAttachmentsHandler); } })`.
 - **Addon v2 with CSF 3:** import `initialize` and `mswLoader` from `msw-storybook-addon`. Call `initialize()` once in preview and add the loader function to the existing `loaders` array. Define handlers through `parameters.msw.handlers`. Named groups let a story override one endpoint and inherit other groups.
 - **Addon v3 with CSF 3:** register `msw-storybook-addon` in main's `addons`. In preview import `mswLoader` from `msw-storybook-addon/csf3` and add the result of `mswLoader()` to the existing loaders. Use the story's `beforeEach({ msw })` to register overrides with `msw.use(...)`.
-- **Addon v3 with CSF factories:** import the default `addonMsw` from `msw-storybook-addon`, register `addonMsw()` in the existing `definePreview({ addons: [...] })`, and register handlers in `beforeEach({ msw })` before the component mounts.
 
 Example for CSF 3, addon v2 and MSW 2, assuming the project already has a `Story` type and the loader. Adapt the endpoint, shared group name and response shape to the real client. Older MSW 1 projects use `rest` and the resolver's `res`/`ctx` API.
 

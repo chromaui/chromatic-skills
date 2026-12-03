@@ -14,7 +14,7 @@ Use the installed version's testing utilities. Storybook 9+ commonly uses `story
 
 Chromatic normally waits for requested images and fonts. Add a targeted wait when the application starts work later, shows a placeholder first, or positions content based on loaded dimensions. Use local, versioned fixtures. Let a broken fixture fail visibly.
 
-The following CSF 3 play example assumes the project uses Storybook 9+ and the success fixture returns the imported image URL. Replace the names with the component's accessible labels.
+In CSF 4 attach the play to the factory story with `export const PreviewOpen = meta.story({ play: async ({ canvas, canvasElement, userEvent }) => { /* steps */ } })`. The same play body works in the CSF 3 object below on Storybook 9+. The success fixture returns the imported image URL. Replace the names with the component's accessible labels.
 
 ```ts
 import { expect, waitFor, within } from 'storybook/test';
