@@ -38,6 +38,10 @@ Diagnose Storybook configuration issues that block Chromatic or local Storybook,
 
 Diagnose visual differences between local Storybook and Chromatic, including font and resource loading, viewport globals, nondeterministic data, animation timing, and fixed or sticky positioning.
 
+### `chromatic-snapshot-review`
+
+Find exact matches and equivalent states across standalone stories, composed examples and galleries. The audit works in Storybooks without galleries or code coverage reports. It links each confirmed skip to a retained story, flags visual matches that need more evidence, and totals the comparisons saved across verified modes and browsers. [Example prompt](skills/chromatic-snapshot-review/template.md)
+
 ### `chromatic-monorepo-config`
 
 Recommend and audit Chromatic configurations in Nx and Turborepo monorepos, including topology choice (one project vs. many), `workingDir`, `buildCommand`, `storybookBaseDir`, `onlyChanged`, `externals`, and `untraced`.
@@ -71,6 +75,7 @@ npx skills add chromaui/chromatic-skills@chromatic-turbosnap-check
 npx skills add chromaui/chromatic-skills@chromatic-turbosnap-compare
 npx skills add chromaui/chromatic-skills@chromatic-troubleshoot-config
 npx skills add chromaui/chromatic-skills@chromatic-troubleshoot-diff
+npx skills add chromaui/chromatic-skills@chromatic-snapshot-review
 npx skills add chromaui/chromatic-skills@chromatic-monorepo-config
 npx skills add chromaui/chromatic-skills@chromatic-setup-ci
 npx skills add chromaui/chromatic-skills@chromatic-viewports

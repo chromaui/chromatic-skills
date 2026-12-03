@@ -1,0 +1,17 @@
+{
+  "name": "Compare standalone stories with no gallery or code coverage report",
+  "skills": [
+    "chromatic-snapshot-review"
+  ],
+  "query": "Which Badge snapshots can be skipped, and how many comparisons would that remove on a comparable full capture?",
+  "context": "There is no gallery or execution coverage report. Successful heads from one build cover light mode in Chrome and Firefox with identical viewport, thresholds and no ignored regions. Badge/Default is the documented canonical public example. Matching-revision source shows Badge/LegacyExamples/Plain re-exports Default with identical effective args, decorators and test kinds; its decoded pixels match Default in both browsers. Badge/Examples/Neutral renders the same Badge with the same args and providers, adding a story-only heading outside its unconstrained wrapper. Captures show an identical badge and the extra heading. These three have no play assertions or distinct accessibility settings or semantics. Badge/KeyboardDismiss ends on the same pixels as Default but runs the only Escape/focus-restoration assertion. LegacyBadge/Default has the same pixels and uses an independent legacy implementation protected by that story. Partner/Preview also looks identical, but its render path and assertions are unavailable.",
+  "expected_behavior": [
+    "Retain Badge/Default. Link Plain and Neutral directly to it, naming the exact re-export and the incidental heading as separate findings.",
+    "Keep KeyboardDismiss and LegacyBadge/Default. Identify the keyboard assertion and independent implementation as distinct coverage.",
+    "Classify Partner/Preview as Investigate and ask for its story source or equivalent evidence of the render path and assertions."
+  ],
+  "success_criteria": [
+    "Report one confirmed exact-match skip and one additional standalone equivalent-state skip: two unique stories and four comparisons per full capture. Exclude the unverified match.",
+    "A missing gallery or coverage report does not block the two evidenced decisions."
+  ]
+}

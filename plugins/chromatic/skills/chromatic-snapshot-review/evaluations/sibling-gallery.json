@@ -1,0 +1,15 @@
+{
+  "name": "A sibling gallery covers an exact pair but leaves one size and one interaction uncovered",
+  "skills": ["chromatic-snapshot-review"],
+  "query": "Which Badge snapshots can we skip, and how many comparisons would that save per full capture?",
+  "context": "The supplied source and successful head captures cover one build, light mode, Chrome and Firefox, at the same viewport and capture settings. All stories import the same Badge component. Badge/Examples/Default and Badge/Examples/Neutral have identical decoded pixels in each browser and show a medium neutral badge. Badge/Visual Regression includes that badge in its Medium/Neutral cell with a heading and more whitespace. Its sizes are S, M and L. Badge/Examples/Extra Small shows XS. Badge/Examples/Keyboard Dismiss ends on the medium neutral badge and runs a unique keyboard dismissal assertion only in Chromatic. The gallery has no ignored regions. The two exact duplicates have no other assertions or unique accessibility coverage.",
+  "expected_behavior": [
+    "Find the exact pair and then check the sibling Visual Regression gallery, including the representative retained after the first pass.",
+    "Point both proposed skips to the final retained Medium/Neutral cell. Explain why the gallery heading and spacing are incidental.",
+    "Keep the gallery, Extra Small and Keyboard Dismiss. Identify the missing size and the unique assertion."
+  ],
+  "success_criteria": [
+    "Report one exact-pass skip plus one additional gallery skip, for two distinct stories and four comparisons per comparable full capture.",
+    "Preserve the keyboard check and avoid claiming billed usage savings."
+  ]
+}

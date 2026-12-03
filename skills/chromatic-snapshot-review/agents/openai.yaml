@@ -1,0 +1,18 @@
+interface:
+  display_name: "Chromatic Snapshot Review"
+  short_description: "Find duplicate snapshots across standalone stories and galleries"
+  icon_small: "./assets/icon-small.svg"
+  icon_large: "./assets/icon-large.png"
+  brand_color: "#FC521F"
+  default_prompt: "Use $chromatic-snapshot-review to audit this Storybook, link each proposed skip to its retained coverage, and estimate snapshots saved per full capture."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "chromatic"
+      description: "Read published Storybooks, builds, tests, and visual comparisons from Chromatic"
+      transport: "streamable_http"
+      url: "https://mcp.chromatic.com/mcp"
+
+policy:
+  allow_implicit_invocation: true
