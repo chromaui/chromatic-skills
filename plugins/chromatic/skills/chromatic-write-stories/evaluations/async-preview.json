@@ -1,0 +1,17 @@
+{
+  "name": "An attachment preview has independent success and failure paths",
+  "skills": [
+    "chromatic-write-stories"
+  ],
+  "query": "Cover our new attachment preview. Opening it requests metadata and then replaces a placeholder image in a dialog.",
+  "context": "The component owns a fetch to /api/attachments/4, and the app already uses CSF 3, MSW 2 and the loader-based addon. The success fixture points to a local image. A service error renders a retry button. No existing story reaches the open dialog.",
+  "expected_behavior": [
+    "Use the real component, installed MSW setup and story-specific handlers matching the actual request.",
+    "Drive the trigger, scope queries to the dialog, wait for the final local image and surface a load failure in the success scenario.",
+    "Give the visible error and retry behavior appropriate coverage, including recovery when part of the changed contract. Keep mock state isolated on replay."
+  ],
+  "success_criteria": [
+    "The final capture shows its named state. The error case asserts its fallback without waiting for image success.",
+    "The response identifies the story/browser checks actually run and any unverified hosted capture."
+  ]
+}

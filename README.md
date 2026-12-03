@@ -8,6 +8,10 @@ Canonical Chromatic workflows for git and baseline debugging, TurboSnap investig
 
 Diagnose Chromatic workflow issues involving git history, baselines, pull request event shape, merge queues, merge-base failures, replacement builds, and patch builds. Use when builds compare against the wrong baseline, an ancestor build is not found, or CI git context does not match Chromatic's expectations.
 
+### `chromatic-write-stories`
+
+Choose when a UI change needs a new story and when an existing story or gallery already covers it. Write stories with realistic fixtures, MSW handlers, interaction assertions and media readiness checks, then verify the intended state in the project's Storybook. [Example prompts](skills/chromatic-write-stories/template.md)
+
 ### `diagnose-chromatic-baselines`
 
 Trace why an accepted visual change did not carry forward using customer-owned build records, CLI logs, and Git history. The workflow separates confirmed ancestry evidence from questions that require Chromatic Support.
@@ -64,6 +68,7 @@ To install a single skill:
 
 ```bash
 npx skills add chromaui/chromatic-skills@chromatic-workflow-debug
+npx skills add chromaui/chromatic-skills@chromatic-write-stories
 npx skills add chromaui/chromatic-skills@diagnose-chromatic-baselines
 npx skills add chromaui/chromatic-skills@chromatic-turbosnap-debug
 npx skills add chromaui/chromatic-skills@chromatic-turbosnap-audit
